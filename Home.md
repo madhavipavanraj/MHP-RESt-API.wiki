@@ -5,13 +5,13 @@ Copied from
 
 CenturyLink Cloud Services, Managed Hosting Portal.  July 26, 2017  v1.0   Chase Ufkes
 
- ![](C:\Users\AB91552\Desktop\MHP)
+ ![](![](C:\Users\AB91552\Desktop\MHP))
  
 
-The session is validated against the authorization service and subsequently against SSO. The user’s profile is included in the response allowing the coordinator to build a payload to be sent to the sync service with provider information.
-Servers coordination service pulls available records for the user and instructs the Sync Service to reconcile Mongo data with associated provider information.
-Sync service pulls the list of known server records from Mongo.
-Gets the available records from the various driver applications based on the provider information. It will then compare the data returned against the Mongo data. If changes are required, the Sync service will add / remove records as necessary
+T1. he session is validated against the authorization service and subsequently against SSO. The user’s profile is included in the response allowing the coordinator to build a payload to be sent to the sync service with provider information.
+1. Servers coordination service pulls available records for the user and instructs the Sync Service to reconcile Mongo data with associated provider information.
+1. Sync service pulls the list of known server records from Mongo.
+1. Gets the available records from the various driver applications based on the provider information. It will then compare the data returned against the Mongo data. If changes are required, the Sync service will add / remove records as necessary
  
 
 ## II. Design Notes:
@@ -86,17 +86,17 @@ Add business logic to the Sync Handling thread so that for each Provider:
 Obtain the server list from Mongo
 Obtain the complete server list from the Provider Driver
 Build a change list to Add/Delete/Modify Server records in Mongo.
-Send the change list to the Mongo MicroService for execution.
+Send the change list the Mongo MicroService for execution.
 Sync will release the Sync Lock
-Mongo CRUD Microservice
+## Mongo CRUD Microservice
 Maintain the company Lock record
 creates or updates lock record
 returns status of company lock
-Queries/returns list of servers for a given companyId
+Queries/returnist of servers for a given companyId
 Executes CRUD services to Mongo
-Mongo DB
+## Mongo DB
 Create Server schema
 
-Manage Server drivers
+## Manage Server drivers
 do provider specific work for getServers
  
