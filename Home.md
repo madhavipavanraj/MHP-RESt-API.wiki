@@ -8,7 +8,7 @@ CenturyLink Cloud Services, Managed Hosting Portal.  July 26, 2017  v1.0   Chase
  ![](![](C:\Users\AB91552\Desktop\MHP))
  
 
-T1. he session is validated against the authorization service and subsequently against SSO. The user’s profile is included in the response allowing the coordinator to build a payload to be sent to the sync service with provider information.
+1. The session is validated against the authorization service and subsequently against SSO. The user’s profile is included in the response allowing the coordinator to build a payload to be sent to the sync service with provider information.
 1. Servers coordination service pulls available records for the user and instructs the Sync Service to reconcile Mongo data with associated provider information.
 1. Sync service pulls the list of known server records from Mongo.
 1. Gets the available records from the various driver applications based on the provider information. It will then compare the data returned against the Mongo data. If changes are required, the Sync service will add / remove records as necessary
