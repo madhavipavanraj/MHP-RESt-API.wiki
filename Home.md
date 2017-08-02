@@ -1,15 +1,11 @@
 # MHP-RESt-API wiki!
-## A level 2 header
 
-I. Architecture:
+## I. Architecture:
 Copied from
 
 CenturyLink Cloud Services, Managed Hosting Portal.  July 26, 2017  v1.0   Chase Ufkes
 
- 
-
-
-
+ ![](C:\Users\AB91552\Desktop\MHP)
  
 
 The session is validated against the authorization service and subsequently against SSO. The user’s profile is included in the response allowing the coordinator to build a payload to be sent to the sync service with provider information.
@@ -18,28 +14,28 @@ Sync service pulls the list of known server records from Mongo.
 Gets the available records from the various driver applications based on the provider information. It will then compare the data returned against the Mongo data. If changes are required, the Sync service will add / remove records as necessary
  
 
-II. Design Notes:
+## II. Design Notes:
 Items to Consider:
 Each Provider (CLC, CAM, etc) will have a different Customer/Account DB.  Details for how to obtain the providers associated with a company, and information with how to access each provider will be contained in the Authorization Service.
 The Authorization service should be able to determine the providers from Vantive.
 The unique VM identifier will consist of two parts = the provider + the provider's unique Key.  For example, for DCC, S601307VDC3L012 is unique, so for MHP API an identifier such as DCCS601307DC3L012 will be used.
  
 
-Design Flow details (for getServers):
+## Design Flow details (for getServers):
 Service Coordinator <-> Authorization Service Interaction
 The service coordinator will be receive a token to represent the company to retrieve servers for.:
 The service coordinator will obtain the companyId associated from the token from the authorization service
 The service coordinator will also obtain the list of Cloud Providers from the Authorization service.
  
 
-Service Coordinator <-> Mongo CRUD Microservice Interaction
+## Service Coordinator <-> Mongo CRUD Microservice Interaction
 The service coordinator will obtain the list of servers for the company Id from the Mongo CRUD Microservice
 The service coordinator will trigger the Sync microservice to update the service list.
 Note:  The first time this service is run for a companyId, the list of servers from Mongo will be empty, and a complete refresh from Sync will populate Mongo.
 
  
 
-Sync <-> Mongo CRUD Microservice  AND Provider Drivers interactions
+## Sync <-> Mongo CRUD Microservice  AND Provider Drivers interactions
 After being triggered to begin an update from Service Coordinator, Sync will first check to see if the Company Lock record is available for that company Id.  If no CompanyLock, Sync will ensure it gets locked..
 For each Provider:
 Sync will obtain the server list from Mongo
@@ -49,16 +45,16 @@ Sync will execute the change list.
 Sync will release the Sync Lock
  
 
-Mongo CRUD Microservice <-> Mongo DB
+## Mongo CRUD Microservice <-> Mongo DB
 The CRUD Microservice is responsible for all queries directed to Mongo
 Responsible for managing the Company based Lock
 Executes the add/delete/change queries required to process the Server Change List.
 Note: The contents of the Server Documents in Mongo will always be available to the user, even during a Sync.  Service Coordinator will always be returned the current server list, even in the midst of changes.
 
-III. Component Decomposition
+# III. Component Decomposition
  
 
-General team project activities
+## General team project activities
 Develop a spring boot project that team members can check out and use as their spring boot starting point
 Create a private gitHub repository for our effort
 Add our project to a shared jenkins instance   (if shared not available yet, create private instance)
