@@ -16,60 +16,59 @@ T1. he session is validated against the authorization service and subsequently a
 
 ## II. Design Notes:
 Items to Consider:
-Each Provider (CLC, CAM, etc) will have a different Customer/Account DB.  Details for how to obtain the providers associated with a company, and information with how to access each provider will be contained in the Authorization Service.
-The Authorization service should be able to determine the providers from Vantive.
-The unique VM identifier will consist of two parts = the provider + the provider's unique Key.  For example, for DCC, S601307VDC3L012 is unique, so for MHP API an identifier such as DCCS601307DC3L012 will be used.
+1. Each Provider (CLC, CAM, etc) will have a different Customer/Account DB.  Details for how to obtain the providers associated with a company, and information with how to access each provider will be contained in the Authorization Service.
+1. The Authorization service should be able to determine the providers from Vantive.
+1. The unique VM identifier will consist of two parts = the provider + the provider's unique Key.  For example, for DCC, S601307VDC3L012 is unique, so for MHP API an identifier such as DCCS601307DC3L012 will be used.
  
 
 ## Design Flow details (for getServers):
 Service Coordinator <-> Authorization Service Interaction
-The service coordinator will be receive a token to represent the company to retrieve servers for.:
-The service coordinator will obtain the companyId associated from the token from the authorization service
-The service coordinator will also obtain the list of Cloud Providers from the Authorization service.
+1. The service coordinator will be receive a token to represent the company to retrieve servers for.:
+1. The service coordinator will obtain the companyId associated from the token from the authorization service
+1. The service coordinator will also obtain the list of Cloud Providers from the Authorization service.
  
 
 ## Service Coordinator <-> Mongo CRUD Microservice Interaction
-The service coordinator will obtain the list of servers for the company Id from the Mongo CRUD Microservice
-The service coordinator will trigger the Sync microservice to update the service list.
+1. The service coordinator will obtain the list of servers for the company Id from the Mongo CRUD Microservice
+1. The service coordinator will trigger the Sync microservice to update the service list.
 Note:  The first time this service is run for a companyId, the list of servers from Mongo will be empty, and a complete refresh from Sync will populate Mongo.
 
  
 
 ## Sync <-> Mongo CRUD Microservice  AND Provider Drivers interactions
-After being triggered to begin an update from Service Coordinator, Sync will first check to see if the Company Lock record is available for that company Id.  If no CompanyLock, Sync will ensure it gets locked..
-For each Provider:
-Sync will obtain the server list from Mongo
-Sync will obtain the complete server list from the Provider Driver
-Sync will build a change list to Add/Delete/Modify Server records in Mongo.
-Sync will execute the change list.
-Sync will release the Sync Lock
- 
+1. After being triggered to begin an update from Service Coordinator, Sync will first check to see if the Company Lock record is available for that company Id.  If no CompanyLock, Sync will ensure it gets locked..
+1. For each Provider:
+* 1. Sync will obtain the server list from Mongo
+* 1. Sync will obtain the complete server list from the Provider Driver
+* 1. Sync will build a change list to Add/Delete/Modify Server records in Mongo.
+* 1. Sync will execute the change list.
+1. Sync will release the Sync Lock.
 
 ## Mongo CRUD Microservice <-> Mongo DB
-The CRUD Microservice is responsible for all queries directed to Mongo
-Responsible for managing the Company based Lock
-Executes the add/delete/change queries required to process the Server Change List.
+1. The CRUD Microservice is responsible for all queries directed to Mongo
+1. Responsible for managing the Company based Lock
+1. Executes the add/delete/change queries required to process the Server Change List.
 Note: The contents of the Server Documents in Mongo will always be available to the user, even during a Sync.  Service Coordinator will always be returned the current server list, even in the midst of changes.
 
 # III. Component Decomposition
  
 
 ## General team project activities
-Develop a spring boot project that team members can check out and use as their spring boot starting point
-Create a private gitHub repository for our effort
-Add our project to a shared jenkins instance   (if shared not available yet, create private instance)
-Obtain Unmanaged laptops for development effort
+* Develop a spring boot project that team members can check out and use as their spring boot starting point
+* Create a private gitHub repository for our effort
+* Add our project to a shared jenkins instance   (if shared not available yet, create private instance)
+* Obtain Unmanaged laptops for development effort
 ## Service coordinator
-Implement getServers REST API endpoint skeleton. 
-Need to create a REST client skeleton.
-Extract token from HTTP Header of incoming request
-Use token to obtain companyId from Authorization Service
-Initially, stub out this endpoint to be able to develop before Authorization service ready.  Stub takes in the token, and returns a useful companyId for test purposes.
-Use either token or companyId to obtain list cloud providers from Authorization service
-Again - stubbed out until Authorization Service ready
-Send REST request to the Mongo CRUD Microservice to obtain list of servers
-Initially stubbed out
-Send REST request to Sync to trigger a Mongo refresh
+* Implement getServers REST API endpoint skeleton. 
+* Need to create a REST client skeleton.
+* Extract token from HTTP Header of incoming request
+* Use token to obtain companyId from Authorization Service
+* * Initially, stub out this endpoint to be able to develop before Authorization service ready.  Stub takes in the token, and returns a useful companyId for test purposes.
+* Use either token or companyId to obtain list cloud providers from Authorization service
+* * Again - stubbed out until Authorization Service ready
+* Send REST request to the Mongo CRUD Microservice to obtain list of servers
+* * Initially stubbed out
+* Send REST request to Sync to trigger a Mongo refresh
 ## Authentication service (Part of Scott's SSO effort)
 create REST endpoint for 
 getCompanyId (token)
