@@ -59,7 +59,7 @@ Develop a spring boot project that team members can check out and use as their s
 Create a private gitHub repository for our effort
 Add our project to a shared jenkins instance   (if shared not available yet, create private instance)
 Obtain Unmanaged laptops for development effort
-Service coordinator
+## Service coordinator
 Implement getServers REST API endpoint skeleton. 
 Need to create a REST client skeleton.
 Extract token from HTTP Header of incoming request
