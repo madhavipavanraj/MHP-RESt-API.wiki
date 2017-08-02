@@ -70,10 +70,10 @@ Again - stubbed out until Authorization Service ready
 Send REST request to the Mongo CRUD Microservice to obtain list of servers
 Initially stubbed out
 Send REST request to Sync to trigger a Mongo refresh
-Authentication service (Part of Scott's SSO effort)
+## Authentication service (Part of Scott's SSO effort)
 create REST endpoint for 
 getCompanyId (token)
-Authorization service
+## Authorization service
 create REST skeleton for:
 getCloudProvider List
 Sync service
