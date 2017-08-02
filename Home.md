@@ -22,7 +22,7 @@ CenturyLink Cloud Services, Managed Hosting Portal.  July 26, 2017  v1.0   Chase
  
 
 ## Design Flow details (for getServers):
-### ##Service Coordinator <-> Authorization Service Interaction
+### Service Coordinator <-> Authorization Service Interaction
 1. The service coordinator will be receive a token to represent the company to retrieve servers for.:
 1. The service coordinator will obtain the companyId associated from the token from the authorization service
 1. The service coordinator will also obtain the list of Cloud Providers from the Authorization service.
@@ -38,11 +38,11 @@ Note:  The first time this service is run for a companyId, the list of servers f
 ## Sync <-> Mongo CRUD Microservice  AND Provider Drivers interactions
 1. After being triggered to begin an update from Service Coordinator, Sync will first check to see if the Company Lock record is available for that company Id.  If no CompanyLock, Sync will ensure it gets locked..
 1. For each Provider:
-* 1. Sync will obtain the server list from Mongo
+1. * Sync will obtain the server list from Mongo
 * 1. Sync will obtain the complete server list from the Provider Driver
 * 1. Sync will build a change list to Add/Delete/Modify Server records in Mongo.
 * 1. Sync will execute the change list.
-1. Sync will release the Sync Lock.
+1. Sync will release the Sync Lock
 
 ## Mongo CRUD Microservice <-> Mongo DB
 1. The CRUD Microservice is responsible for all queries directed to Mongo
